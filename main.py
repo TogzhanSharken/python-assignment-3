@@ -87,21 +87,14 @@ class DataAnalyser:
             except Exception:
                 continue
 
-        top_3 = sorted(
-            country_counts.items(),
-            key=lambda x: x[1],
-            reverse=True
-        )[:3]
+        top_3 = sorted(country_counts.items(), key=lambda x: x[1], reverse=True)[:3]
 
         self.result = {
             "analysis": "Country Analysis",
             "total_students": len(self.students),
             "total_countries": len(country_counts),
             "top_3_countries": [
-                {
-                    "country": item[0],
-                    "count": item[1]
-                }
+                {"country": item[0], "count": item[1]}
                 for item in top_3
             ],
             "all_countries": country_counts
